@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmos Veil | A Galactic History of Human Space Exploration</title>
+    <meta name="description" content="Cosmos Veil is a compelling nonfiction ebook about humanity's journey through astronomy, rocket science, and the Space Race, designed for launch and affiliate growth." />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #030711;
+        --panel: rgba(255, 255, 255, 0.08);
+        --text: #f7f8ff;
+        --muted: #b8c4e2;
+        --accent: #7dd3fc;
+        --accent-2: #c084fc;
+        --border: rgba(255, 255, 255, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top, #162448 0%, var(--bg) 45%, #01040a 100%);
+        line-height: 1.6;
+      }
+
+      a { color: inherit; }
+      img { max-width: 100%; display: block; }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(12px);
+        background: rgba(3, 7, 17, 0.8);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .nav-links { display: flex; gap: 18px; color: var(--muted); }
+      .nav-links a:hover { color: var(--text); }
+
+      main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+        padding: 44px 0 24px;
+      }
+
+      .hero-card,
+      .panel,
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      .hero-card { padding: 36px; }
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #04111f;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      h1, h2, h3 { line-height: 1.15; margin-top: 0; }
+      h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); margin-bottom: 12px; }
+      h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 10px; }
+      p { color: var(--muted); margin: 0 0 14px; }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .hero-note {
+        margin-top: 14px;
+        color: #dbeafe;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .link-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .link-list a {
+        display: inline-block;
+        color: var(--text);
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--border);
+        width: fit-content;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #04111f; }
+      .btn-secondary { background: rgba(255,255,255,0.09); border: 1px solid var(--border); }
+
+      .hero-visual {
+        padding: 24px;
+        min-height: 320px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(125, 211, 252, 0.2), rgba(192, 132, 252, 0.2));
+      }
+
+      .cover-stack {
+        display: grid;
+        gap: 14px;
+        width: 100%;
+      }
+
+      .cover-card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px;
+        min-height: 180px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .cover-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .orb {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fdf2f8, #9f7aea 28%, #0f172a 72%);
+        box-shadow: 0 0 70px rgba(125, 211, 252, 0.35);
+      }
+
+      section { padding: 24px 0 8px; }
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .panel, .card { padding: 22px; }
+
+      .offer-banner {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        margin-top: 18px;
+      }
+
+      .offer-pill {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(125, 211, 252, 0.16);
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        color: #dbeafe;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 12px 0 0;
+      }
+
+      .badge {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .funnel-card {
+        display: grid;
+        gap: 10px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .bonus-box {
+        display: grid;
+        gap: 12px;
+        background: linear-gradient(135deg, rgba(125, 211, 252, 0.16), rgba(192, 132, 252, 0.16));
+        border: 1px solid rgba(125, 211, 252, 0.3);
+        border-radius: 22px;
+        padding: 22px;
+        margin-top: 18px;
+      }
+
+      .offer-ladder {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .offer-step {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      ul { color: var(--muted); padding-left: 20px; }
+      li { margin-bottom: 8px; }
+
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .stat {
+        min-width: 120px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 10px 12px;
+      }
+      .stat strong { display: block; font-size: 1.1rem; }
+
+      form {
+        display: grid;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      input, textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.08);
+        color: var(--text);
+      }
+
+      footer {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        margin-top: 24px;
+      }
+
+      @media (max-width: 860px) {
+        .hero, .grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .nav { flex-direction: column; gap: 8px; }
+        .nav-links { flex-wrap: wrap; justify-content: center; }
+        main { padding: 16px; }
+        .hero-card { padding: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="brand">Cosmos Veil</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#inside">Inside</a>
+          <a href="#launch">Launch</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <span class="eyebrow">Launching your ebook brand</span>
+          <h1>Cosmos Veil: A Galactic History of Human Space Exploration</h1>
+          <p>
+            Follow humanity’s journey from ancient skywatchers and mythic cosmologies to the rise of modern astronomy, rocket science, and the Space Race. This ebook is the foundation for a future brand, audience, and digital business.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#signup-form">Join the waitlist</a>
+            <a class="btn btn-secondary" href="Cosmos-Veil.pdf" target="_blank" rel="noreferrer">Open preview PDF</a>
+            <a class="btn btn-secondary" href="https://www.payhip.com/" target="_blank" rel="noreferrer">Preorder / buy</a>
+          </div>
+          <div class="hero-note">Free preview PDF • simple waitlist • easy preorder path</div>
+          <div class="stats">
+            <div class="stat"><strong>8</strong><span>chapters</span></div>
+            <div class="stat"><strong>3</strong><span>big themes</span></div>
+            <div class="stat"><strong>Launch</strong><span>ready</span></div>
+          </div>
+        </div>
+        <div class="hero-visual hero-card" aria-hidden="true">
+          <div class="cover-stack">
+            <div class="cover-card">
+              <img src="assets/cosmosback.png" alt="Cosmos Veil book cover preview" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:#dbeafe;text-align:center;padding:12px;\'>Cover image will appear here once the file is placed in the assets folder.</div>'" />
+            </div>
+            <div class="cover-card">
+              <div style="color:#dbeafe;text-align:center;padding:12px;">Front cover preview coming soon</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="offer-banner" id="about">
+        <div class="panel">
+          <span class="offer-pill">What you are launching</span>
+          <h2>A clear, premium ebook offer</h2>
+          <p>
+            Cosmos Veil is positioned as a thoughtful nonfiction read with a strong visual identity, a compelling premise, and an easy path from curiosity to signup.
+          </p>
+          <p>
+            This page now gives visitors three simple next steps: join the waitlist, preview the PDF, or preorder the ebook once you are ready.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Why this works</h3>
+          <ul>
+            <li>It creates a simple, low-friction first interaction.</li>
+            <li>It makes the ebook feel tangible with a cover preview and PDF offer.</li>
+            <li>It gives you room to grow into an audience, affiliate funnel, or future product line.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <span class="offer-pill">About the brand</span>
+        <h2>Cosmos Veil is more than a book — it is a launchable idea</h2>
+        <p>
+          This project works well because it has a memorable title, a clear theme, and a strong visual identity waiting to be expanded. The next step is to turn that promise into a repeatable creator brand with email capture, bonus content, and future offers.
+        </p>
+        <div class="badge-row">
+          <span class="badge">Nonfiction angle</span>
+          <span class="badge">Space exploration theme</span>
+          <span class="badge">Digital product potential</span>
+          <span class="badge">Affiliate-friendly niche</span>
+        </div>
+      </section>
+
+      <section class="bonus-box">
+        <span class="offer-pill">Free bonus offer</span>
+        <h3>Give visitors a reason to subscribe now</h3>
+        <p>Offer a free bonus chapter, a downloadable reading guide, or a short space-history checklist in exchange for an email address. That gives your audience a simple first step and makes your brand feel more valuable from day one.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://formsubmit.co/hello@cosmosveil.com" target="_blank" rel="noreferrer">Get the free bonus</a>
+          <a class="btn btn-secondary" href="Cosmos-Veil.pdf" target="_blank" rel="noreferrer">Preview the ebook</a>
+        </div>
+      </section>
+
+      <section class="offer-ladder">
+        <div class="offer-step">
+          <span class="offer-pill">Step 1</span>
+          <h3>Free entry point</h3>
+          <p>Offer the preview PDF or a bonus guide to capture the first email.</p>
+        </div>
+        <div class="offer-step">
+          <span class="offer-pill">Step 2</span>
+          <h3>Paid product</h3>
+          <p>Move warm subscribers toward the ebook itself with a simple preorder or direct buy page.</p>
+        </div>
+        <div class="offer-step">
+          <span class="offer-pill">Step 3</span>
+          <h3>Future brand layer</h3>
+          <p>Add affiliate offers, companion content, and premium follow-ups to build ongoing revenue.</p>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top: 18px;">
+        <div class="funnel-card">
+          <span class="offer-pill">Email capture</span>
+          <h3>Build a list around the idea</h3>
+          <p>Collect emails with a simple sign-up offer such as a bonus chapter, behind-the-scenes notes, or a free reading guide.</p>
+        </div>
+        <div class="funnel-card">
+          <span class="offer-pill">Bonus content</span>
+          <h3>Turn the ebook into a series</h3>
+          <p>Use bonus material like a reading roadmap, space-history timeline, or companion notes to deepen trust and encourage repeat visits.</p>
+        </div>
+        <div class="funnel-card">
+          <span class="offer-pill">Future offers</span>
+          <h3>Expand into a repeatable brand</h3>
+          <p>Once the first audience forms, you can add related products, affiliate recommendations, newsletter editions, and premium content.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Why this launch matters</h2>
+        <p>
+          You do not need to wait for perfect graphics or a full website to begin. A clean landing page, a real offer, and a strong message can start building trust right now.
+        </p>
+        <div class="grid">
+          <article class="panel">
+            <h3>Built for your ebook</h3>
+            <p>Your book has a clear audience and a powerful theme. This page puts that story in front of people quickly.</p>
+          </article>
+          <article class="panel">
+            <h3>Ready for growth</h3>
+            <p>Use this landing page for email signups, affiliate links, future products, and a real online brand.</p>
+          </article>
+          <article class="panel">
+            <h3>Simple to expand</h3>
+            <p>The layout is easy to upgrade later with a checkout, a blog, reviews, and a more advanced funnel.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="inside">
+        <h2>What readers will discover</h2>
+        <div class="grid">
+          <article class="panel">
+            <h3>Ancient astronomy</h3>
+            <p>How early civilizations used the stars for calendars, myth, religion, and navigation.</p>
+          </article>
+          <article class="panel">
+            <h3>Modern discovery</h3>
+            <p>The scientific revolution that changed humanity’s view of the universe forever.</p>
+          </article>
+          <article class="panel">
+            <h3>Spaceflight and beyond</h3>
+            <p>The rocket age, the Space Race, Apollo, and the future of exploration.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="launch">
+        <h2>Your launch plan</h2>
+        <div class="panel">
+          <p>
+            Start with one simple goal: get people to a page that explains the ebook clearly, gives them a reason to care, and offers an easy next step.
+          </p>
+          <ul>
+            <li>Replace the placeholder links with your real email signup, waitlist, and checkout destination.</li>
+            <li>Upload your final PDF and swap the preview button for the real download or preorder link.</li>
+            <li>Connect your social profiles, affiliate links, and an email capture provider such as ConvertKit, MailerLite, or Beehiiv.</li>
+            <li>Use this page as the foundation for a full domain-based brand site with a blog, bonus content, and future offers.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Ready to launch?</h2>
+        <p>Use this section as your early-access capture point. Your preview PDF is live and ready to share, while the waitlist and checkout buttons can be swapped to your real tools as soon as you have them.</p>
+
+        <div class="grid" style="margin-top: 16px;">
+          <div class="panel">
+            <h3>First 3 moves</h3>
+            <ul>
+              <li>Choose a domain name and point it at your hosting.</li>
+              <li>Set up one email list and one clear offer button.</li>
+              <li>Upload your PDF and connect your checkout.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Recommended stack</h3>
+            <ul>
+              <li>Domain: Namecheap or Google Domains.</li>
+              <li>Hosting: Netlify or Vercel for the landing page.</li>
+              <li>Email: ConvertKit, MailerLite, or Beehiiv.</li>
+              <li>Checkout: Payhip, Gumroad, or Stripe Checkout.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Launch roadmap</h3>
+            <ul>
+              <li>Buy a domain such as cosmosveil.com or a cleaner brand variation.</li>
+              <li>Connect the domain to a simple host like Netlify, Vercel, or GitHub Pages.</li>
+              <li>Set up one email capture form and one clear offer button.</li>
+              <li>Add affiliate links once you have a small audience or a trusted product fit.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top: 18px;">
+          <div class="panel">
+            <h3>Waitlist and checkout</h3>
+            <div class="link-list">
+              <a href="#signup-form">Join waitlist</a>
+              <a href="Cosmos-Veil.pdf" target="_blank" rel="noreferrer">Open preview PDF</a>
+              <a href="https://www.payhip.com/" target="_blank" rel="noreferrer">Preorder / buy</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Social and affiliate links</h3>
+            <div class="link-list">
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+              <a href="https://www.amazon.com/" target="_blank" rel="noreferrer">Affiliate link</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Simple email capture</h3>
+            <form id="signup-form" action="https://formsubmit.co/hello@cosmosveil.com" method="POST">
+              <input type="hidden" name="_subject" value="New Cosmos Veil waitlist signup" />
+              <input type="hidden" name="_next" value="thank-you.html" />
+              <input type="text" name="name" placeholder="Your name" aria-label="Your name" required />
+              <input type="email" name="email" placeholder="Your email" aria-label="Your email" required />
+              <button class="btn btn-primary" type="submit">Sign up</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Cosmos Veil. Built to help your project launch faster.</p>
+    </footer>
+  </body>
+</html>
